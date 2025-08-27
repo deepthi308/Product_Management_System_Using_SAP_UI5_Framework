@@ -1,0 +1,286 @@
+<mvc:View
+    controllerName="com.mandeepology.zcrudapp.controller.FirstView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="idFirstView"
+        title="{i18n>title}"
+        showHeader="false"
+        enableScrolling="false"
+    >
+        <content>
+            <FlexBox
+                direction="Column"
+                height="100vh"
+            >
+                <FlexBox
+                    height="20vh"
+                    gap="31px"
+                    alignItems="Center"
+                    justifyContent="Center"
+                >
+                    <VBox gap="10px">
+                        <Label text="Product ID:" />
+                        <Input
+                            value="{oSearchModel>/ID}"
+                            width="190px"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="Product Name:" />
+                        <Input
+                            value="{oSearchModel>/Name}"
+                            width="190px"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="Description:" />
+                        <Input
+                            value="{oSearchModel>/Description}"
+                            width="190px"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="Product Price:" />
+                        <Input
+                            value="{oSearchModel>/Price}"
+                            width="190px"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="Rating:" />
+                        <Input
+                            value="{oSearchModel>/Rating}"
+                            width="190px"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="" />
+                        <Button
+                            text="Search"
+                            icon="sap-icon://search"
+                            iconFirst="true"
+                            press="onSearch"
+                            type="Default"
+                        />
+                    </VBox>
+                    <VBox gap="10px">
+                        <Label text="" />
+                        <Button
+                            icon="sap-icon://reset"
+                            iconFirst="true"
+                            press="onReset"
+                            type="Default"
+                        />
+                    </VBox>
+                </FlexBox>
+                <Panel
+                    id="idProductsPanel"
+                    expanded="true"
+                    expandAnimation="true"
+                    headerText="Products"
+                    height="67vh"
+                >
+                    <ScrollContainer
+                        height="100%"
+                        vertical="true"
+                    >
+                        <Table
+                            id="idProductTable"
+                            items="{oProductModel>/}"
+                            mode="SingleSelectLeft"
+                            noDataText="No Products"
+                            alternateRowColors="true"
+                            selectionChange="onSelectCustomer"
+                            sticky="ColumnHeaders,GroupHeaders,HeaderToolbar,InfoToolbar"
+                        >
+                            <columns>
+                                <Column width="11%">
+                                    <header>
+                                        <Label text="Product ID" />
+                                    </header>
+                                </Column>
+                                <Column width="13%">
+                                    <header>
+                                        <Label text="Product Name" />
+                                    </header>
+                                </Column>
+                                <Column width="31%">
+                                    <header>
+                                        <Label text="Description" />
+                                    </header>
+                                </Column>
+                                <Column width="11%">
+                                    <header>
+                                        <Label text="Product Price" />
+                                    </header>
+                                </Column>
+                                <Column width="11%">
+                                    <header>
+                                        <Label text="Product Rating" />
+                                    </header>
+                                </Column>
+                                <Column width="10%" />
+                                <Column width="7%" />
+                                <Column width="8%" />
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Input
+                                            value="{oProductModel>ID}"
+                                            editable="false"
+                                        />
+                                        <Input
+                                            value="{oProductModel>Name}"
+                                            editable="false"
+                                        />
+                                        <Input
+                                            value="{oProductModel>Description}"
+                                            editable="false"
+                                        />
+                                        <Input
+                                            value="{oProductModel>Price}"
+                                            editable="false"
+                                        />
+                                        <Input
+                                            value="{oProductModel>Rating}"
+                                            editable="false"
+                                        />
+                                        <Text
+                                            text="{= ${oProductModel>Rating} === 5 ? '⭐⭐⭐⭐⭐' : ${oProductModel>Rating} === 4 ? '⭐⭐⭐⭐' : ${oProductModel>Rating} === 3 ? '⭐⭐⭐' : ${oProductModel>Rating} === 2 ? '⭐⭐' : ${oProductModel>Rating} === 1 ? '⭐' : '' }"
+                                        />
+                                        <Button
+                                            text="Edit"
+                                            type="Accept"
+                                            icon="sap-icon://edit"
+                                            iconFirst="true"
+                                            press="onEditPress"
+                                        />
+                                        <Button
+                                            text="Delete"
+                                            type="Reject"
+                                            icon="sap-icon://delete"
+                                            iconFirst="true"
+                                            press="onDeletePress"
+                                        />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </Panel>
+                <Panel
+                    id="idFormPanel"
+                    expanded="true"
+                    expandAnimation="true"
+                    headerText="Create Product"
+                    visible="false"
+                >
+                    <f:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="1"
+                        emptySpanL="1"
+                        emptySpanM="1"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <Label
+                                text="ID"
+                                required="true"
+                            />
+                            <Input
+                                id="id"
+                                value="{oProductCreateModel>/ID}"
+                                editable="false"
+                                required="true"
+                            />
+                            <Label
+                                text="Product Name"
+                                required="true"
+                            />
+                            <Input
+                                value="{oProductCreateModel>/Name}"
+                                required="true"
+                            />
+                            <Label text="Description" />
+                            <Input
+                                value="{oProductCreateModel>/Description}"
+                                required="true"
+                            />
+                            <Label
+                                text="Product Rating"
+                                required="true"
+                            />
+                            <Input
+                                value="{oProductCreateModel>/Rating}"
+                                required="true"
+                            />
+                            <Label
+                                text="Product Price"
+                                required="true"
+                            />
+                            <Input
+                                value="{oProductCreateModel>/Price}"
+                                required="true"
+                            />
+                            <DatePicker
+                                id="idReleaseDate"
+                                value="{oProductCreateModel>/ReleaseDate}"
+                                displayFormat="dd-MM-yyyy"
+                                valueFormat="yyyy-MM-dd"
+                                required="true"
+                            />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+            </FlexBox>
+        </content>
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        id="idDispCust"
+                        text="Display Product"
+                        type="Accept"
+                        visible="false"
+                        icon="sap-icon://display"
+                        iconFirst="true"
+                        press="onDisplayPress"
+                    />
+                    <Button
+                        id="idCancel"
+                        text="Cancel Creation"
+                        type="Reject"
+                        visible="false"
+                        icon="sap-icon://cancel"
+                        iconFirst="true"
+                        press="onCancelPress"
+                    />
+                    <Button
+                        id="idCreateCust"
+                        text="Create Product"
+                        type="Attention"
+                        icon="sap-icon://create-form"
+                        iconFirst="true"
+                        press="onCreatePress"
+                    />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

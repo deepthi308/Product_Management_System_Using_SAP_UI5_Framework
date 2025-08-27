@@ -1,0 +1,125 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.mandeepology.zcrudapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.5",
+      "toolsId": "cfe54078-53c8-436c-a8b8-e0d34d2b9595"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(hk5bzsvsgqbufjayj4esuae5))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.139.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.mandeepology.zcrudapp.i18n.i18n"
+        }
+      },
+      "ZModel": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.mandeepology.zcrudapp.view",
+        "controlAggregation": "pages",
+        "controlId": "idApp",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteFirstView",
+          "pattern": ":?query:",
+          "target": [
+            "TargetFirstView"
+          ]
+        },
+        {
+          "name": "RouteSecondView",
+          "pattern": "display/{productId}",
+          "target": [
+            "TargetSecondView"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetFirstView": {
+          "id": "FirstView",
+          "name": "FirstView"
+        },
+        "TargetSecondView": {
+          "id": "SecondView",
+          "name": "SecondView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.mandeepology.zcrudapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

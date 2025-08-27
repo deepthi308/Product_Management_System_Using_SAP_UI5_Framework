@@ -1,0 +1,9 @@
+<mvc:View controllerName="com.mandeepology.zcrudapp.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+   <Shell>
+    <App id="idApp">
+    </App>
+    </Shell>
+</mvc:View>

@@ -1,0 +1,85 @@
+<mvc:View
+    xmlns:m="sap.m"
+    controllerName="com.mandeepology.zcrudapp.controller.SecondView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+    id="idPageDisplay"
+        showNavButton="true"
+        navButtonPress="onNavToFirstPage"
+        showHeader="true"
+        title="Display Product"
+        titleAlignment="Center"
+    >
+        <content>
+            <FlexBox
+                height="100%"
+                width="100%"
+                direction="Row"
+                alignItems="Center"
+                justifyContent="Center"
+            >
+                <f:SimpleForm
+                    id="SimpleFormChange471"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="4"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="1"
+                    emptySpanL="1"
+                    emptySpanM="1"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <Image
+                            src="https://cdn.shopify.com/s/files/1/1061/1924/products/Package_Box_Emoji_grande.png?v=1571606035"
+                            width="100px"
+                        />
+                        <Label text="ID" />
+                        <Input
+                            value="{oSingleProdModel>/ID}"
+                            editable="false"
+                        />
+                        <Label text="Product Name" />
+                        <Input
+                            value="{oSingleProdModel>/Name}"
+                            editable="false"
+                        />
+                        <Label text="Description" />
+                        <Input
+                            value="{oSingleProdModel>/Description}"
+                            editable="false"
+                        />
+                        <Label text="Product Rating" />
+                        <Input
+                            value="{oSingleProdModel>/Rating}"
+                            editable="false"
+                        />
+                        <Label text="Product Price" />
+                        <Input
+                            value="{oSingleProdModel>/Price}"
+                            editable="false"
+                        />
+                        <DatePicker
+                            value="{oSingleProdModel>/ReleaseDate}"
+                            displayFormat="dd-MM-yyyy"
+                            valueFormat="yyyy-MM-dd"
+                            editable="false"
+                        />
+                    </f:content>
+                </f:SimpleForm>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>
